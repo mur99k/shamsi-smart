@@ -971,3 +971,8 @@ tbody th { color: #244e3c; }
 @media (prefers-reduced-motion: reduce) { .landing-steps > div { transition: none; } .landing-steps > div:hover { transform: none; } }
 
 @media print { .site-header, .site-footer, .skip-link, .button, .badge { display: none !important; } body { background: #fff; } .page-container { max-width: none; padding: 0; } section, table, pre { break-inside: avoid; } }
+
+/* ── Tap targets: ≥44px hit area without changing visual density ───────── */
+.site-footer a { display: inline-flex; align-items: center; padding-block: 12px; margin-block: -12px; }
+.text-link { padding-block: 11px; margin-block: -11px; }
+.wash-switch::after { content: ""; position: absolute; inset: -9px; border-radius: 999px; }

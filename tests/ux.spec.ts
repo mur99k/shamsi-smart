@@ -251,3 +251,38 @@ test("real API health and invalid-input contracts remain available", async ({ re
   expect(invalid.status()).toBe(400);
   expect(await invalid.json()).toMatchObject({ error: "INVALID_INPUT" });
 });
+
+test("live dashboard renders measured sections and exports the session CSV", async ({ page, request }) => {
+  test.setTimeout(120000);
+  await page.goto("/dashboard");
+  await expect(page.getByRole("heading", { name: "لوحة المراقبة الحية" })).toBeVisible();
+
+  // A reading through the real ingest endpoint — the panel must show it, not a mock.
+  const post = await request.post("/api/telemetry", {
+    data: {
+      schemaVersion: 1,
+      deviceId: "solarwise-esp32-01",
+      sequence: Date.now() % 100000,
+      measuredAt: new Date().toISOString(),
+      source: "hardware",
+      measurements: { solarProductionW: 842, consumptionW: 315, batteryLevelPercent: 64 },
+    },
+  });
+  expect(post.ok()).toBe(true);
+
+  await expect(page.getByText("قرار النظام")).toBeVisible({ timeout: 20000 });
+  await expect(page.getByText("842", { exact: false }).first()).toBeVisible();
+  const cards = page.locator("article");
+  expect(await cards.count()).toBeGreaterThanOrEqual(8);
+
+  const [download] = await Promise.all([
+    page.waitForEvent("download"),
+    page.getByTestId("study-csv").click(),
+  ]);
+  expect(download.suggestedFilename()).toMatch(/^solarwise-session-.*\.csv$/);
+  const stream = await download.createReadStream();
+  let text = "";
+  for await (const chunk of stream) text += chunk.toString("utf8");
+  expect(text).toContain("timestamp_iso,solar_w,load_w,battery_w");
+  expect(text).toContain("842.0,315.0");
+});

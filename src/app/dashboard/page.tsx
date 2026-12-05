@@ -2,8 +2,8 @@ import DashboardScreen from "@/components/dashboard/DashboardScreen";
 import LiveDashboard from "@/components/dashboard/LiveDashboard";
 
 export const metadata = {
-  title: "Dashboard — SolarWise Decision Prototype",
-  description: "Current simulated energy balance and advisory recommendation.",
+  title: "لوحة التحكم الحية — SolarWise",
+  description: "قراءات ESP32 الحية، قرار النظام، توزيع الطاقة، سجل القرارات، والتحكم بالريليه.",
 };
 
 export default function DashboardPage() {

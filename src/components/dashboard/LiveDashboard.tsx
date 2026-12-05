@@ -109,7 +109,7 @@ export default function LiveDashboard() {
       <section className={SHELL}>
         <div className={HEAD}>
           <h2 className={H2}><Activity size={18} className={ICON} aria-hidden="true" />{ar ? "لوحة المراقبة الحية" : "Live monitoring"}</h2>
-          <span className={`${PILL} bg-slate-100 text-slate-500`}>{ar ? "لا توجد قراءة حية" : "No live reading"}</span>
+          <span className={`${PILL} bg-slate-100 text-slate-600`}>{ar ? "لا توجد قراءة حية" : "No live reading"}</span>
         </div>
         <div className="grid justify-items-center gap-2 px-4 py-7 text-center">
           <Waves size={26} className={ICON} aria-hidden="true" />
@@ -192,7 +192,7 @@ export default function LiveDashboard() {
     <section className={SHELL}>
       <div className={HEAD}>
         <h2 className={H2}><Activity size={18} className={ICON} aria-hidden="true" />{ar ? "لوحة المراقبة الحية" : "Live monitoring"}</h2>
-        <span className={`${PILL} ${fresh ? "bg-emerald-100 text-emerald-700" : "bg-slate-100 text-slate-500"}`}>
+        <span className={`${PILL} ${fresh ? "bg-emerald-100 text-emerald-700" : "bg-slate-100 text-slate-600"}`}>
           {fresh ? (ar ? `مباشر · ${srcLabel}` : `Live · ${srcLabel}`) : (ar ? "قديمة" : "Stale")}
         </span>
       </div>
@@ -244,7 +244,7 @@ export default function LiveDashboard() {
               <dd className="mt-0.5 text-sm font-extrabold text-[color:var(--ink)]" dir="ltr">{deviceReading.batteryW !== null ? `${Math.round(deviceReading.batteryW)} W` : "—"}</dd>
             </div>
           </dl>
-          <span className={`inline-block rounded-full px-2.5 py-[3px] text-[11.5px] font-bold ${bstate.tone === "ok" ? "bg-emerald-100 text-emerald-700" : bstate.tone === "bad" ? "bg-red-100 text-red-700" : bstate.tone === "warn" ? "bg-amber-100 text-amber-700" : "bg-slate-100 text-slate-500"}`}>
+          <span className={`inline-block rounded-full px-2.5 py-[3px] text-[11.5px] font-bold ${bstate.tone === "ok" ? "bg-emerald-100 text-emerald-700" : bstate.tone === "bad" ? "bg-red-100 text-red-700" : bstate.tone === "warn" ? "bg-amber-100 text-amber-700" : "bg-slate-100 text-slate-600"}`}>
             {bstate.label}
           </span>
           {(deviceReading.batteryV === null || deviceReading.batteryPct === null) && (
@@ -397,7 +397,7 @@ export default function LiveDashboard() {
       <article className={CARD}>
         <h3 className={H3}><Plug size={17} className={ICON} />{ar ? "التحكم بالريليه (GPIO 19)" : "Relay control (GPIO 19)"}</h3>
         <div className="mb-2 flex flex-wrap items-center gap-2 max-sm:grid max-sm:grid-cols-2">
-          <span className={`rounded-full px-3 py-1 text-xs font-extrabold max-sm:col-span-2 max-sm:justify-self-start ${relayState === "on" ? "bg-emerald-100 text-emerald-700" : relayState === "off" ? "bg-red-100 text-red-700" : "bg-slate-100 text-slate-500"}`}>
+          <span className={`rounded-full px-3 py-1 text-xs font-extrabold max-sm:col-span-2 max-sm:justify-self-start ${relayState === "on" ? "bg-emerald-100 text-emerald-700" : relayState === "off" ? "bg-red-100 text-red-700" : "bg-slate-100 text-slate-600"}`}>
             {relayState === "on" ? (ar ? "يعمل" : "ON") : relayState === "off" ? (ar ? "متوقف" : "OFF") : (ar ? "غير معروف" : "Unknown")}
           </span>
           <button className="button primary max-sm:justify-center" disabled={busy} onClick={() => void relay("on")}><PlugZap size={16} />{ar ? "تشغيل" : "Turn on"}</button>
