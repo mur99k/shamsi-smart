@@ -9,6 +9,8 @@
 .alert-card.ok { border-color: #a7f3d0; }
 .alert-card.error { border-color: #fca5a5; animation: alert-pulse 2.4s ease-in-out infinite; }
 .alert-card.fault { border-color: #047857; background: #fff; box-shadow: 0 12px 30px rgba(4, 120, 87, 0.12); margin-bottom: 14px; }
+.alert-card.fault.error { border-color: #fca5a5; box-shadow: 0 12px 30px rgba(220, 38, 38, 0.10); }
+.alert-card.fault.ok { border-color: #a7f3d0; box-shadow: 0 12px 30px rgba(4, 120, 87, 0.10); }
 .alert-card.fault h2 { font-size: 17px; margin-bottom: 8px; }
 .alert-card.fault p { font-size: 14px; }
 .alert-actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }

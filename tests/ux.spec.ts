@@ -286,3 +286,20 @@ test("live dashboard renders measured sections and exports the session CSV", asy
   expect(text).toContain("timestamp_iso,solar_w,load_w,battery_w");
   expect(text).toContain("842.0,315.0");
 });
+
+test("alerts: washing repairs the fault, switch reports state, wiring guide opens", async ({ page }) => {
+  await page.goto("/alerts");
+  await expect(page.getByText("22W", { exact: false })).toBeVisible();
+
+  await page.getByRole("button", { name: /تشغيل الرشاش الآلي/ }).click();
+  await expect(page.locator(".alert-toast")).toBeVisible();
+  await expect(page.locator(".alert-card.fault")).toContainText("98W");
+
+  const toggle = page.getByRole("switch");
+  await expect(toggle).toHaveAttribute("aria-checked", "false");
+  await toggle.click();
+  await expect(toggle).toHaveAttribute("aria-checked", "true");
+
+  await page.getByRole("button", { name: /طريقة فحص الأسلاك/ }).click();
+  await expect(page.locator(".alert-inspect")).toBeVisible();
+});
