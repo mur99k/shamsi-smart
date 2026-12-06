@@ -55,6 +55,6 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
       </div>
     </header>
     <main id="main" className="page-container" tabIndex={-1}>{children}</main>
-    <footer className="site-footer"><span>{ar ? "نموذج محاكاة برمجي. لا توجد أجهزة متصلة." : "Software simulation prototype. No hardware connected."}</span><Link href="/report">{ar ? "التقرير الفني" : "Report"}</Link><Link href="/project">{ar ? "عن المشروع" : "About the project"}</Link></footer>
+    <footer className="site-footer"><span>{ar ? "نموذج محاكاة برمجي. لا توجد أجهزة متصلة." : "Software simulation prototype. No hardware connected."}</span><Link href="/live">{ar ? "العرض المباشر" : "Live stage"}</Link><Link href="/report">{ar ? "التقرير الفني" : "Report"}</Link><Link href="/project">{ar ? "عن المشروع" : "About the project"}</Link></footer>
   </>;
 }
